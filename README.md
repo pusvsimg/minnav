@@ -31,7 +31,7 @@
 ## 本地开发与校验
 
 ```bash
-npm i -g mint        # 需要 Node.js >= 22.20.0（不要用 Node 25）；已安装可跳过
+npm i -g mint        # 需要 Node.js 26（当前 LTS；Mintlify 要求 >= 22.20.0）；已安装可跳过
 mint dev             # 本地预览 http://localhost:3000
 mint validate        # 严格构建检查（内容、OpenAPI、MDX 等）
 mint broken-links    # 内部链接检查
