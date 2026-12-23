@@ -1,55 +1,38 @@
-# Mintlify Starter Kit
+# WebNav Hub（Mintlify 版）
 
-Use the starter kit to get your docs deployed and ready to customize.
+由 [bbylw/p](https://github.com/bbylw/p) 的 `index.html` 迁移而来的网址导航站：**界面与交互保持原样**，由 Mintlify 承载、校验与发布。
 
-Click the green **Use this template** button at the top of this repo to copy the Mintlify starter kit. The starter kit contains examples with
+- 6 个分类、198 个链接：Ai搜索、托管社交、实用工具、科技资讯、云存储、电子邮箱
+- 原版外观：深色 + 橙色主题、吸顶分类导航、卡片网格、FontAwesome 图标、底部三个信息弹窗
+- 滚动自动高亮当前分类，支持 `#ai-search` 这类锚点深链，适配手机 / 平板 / 桌面
 
-- Guide pages
-- Navigation
-- Customizations
-- API reference pages
-- Use of popular components
+## 目录结构
 
-**[Follow the full quickstart guide](https://starter.mintlify.com/quickstart)**
+| 文件 | 作用 |
+| --- | --- |
+| `docs.json` | Mintlify 站点配置（名称、配色、强制深色、单页导航） |
+| `index.mdx` | 入口页，只负责引入 `<WebNav />` |
+| `snippets/webnav.jsx` | 页面 HTML 与全部链接数据（原文照搬，通过 `dangerouslySetInnerHTML` 原样渲染） |
+| `style.css` | 原页面 CSS（作用域限定在 `#webnav-app`）+ 隐藏 Mintlify 文档外壳的布局适配 |
+| `script.js` | 原页面行为脚本（滚动高亮、平滑滚动、弹窗兼容等），已适配 Mintlify 的客户端路由 |
+| `favicon.svg` | 站点图标 |
 
-## AI-assisted writing
-
-Set up your AI coding tool to work with Mintlify:
+## 本地预览
 
 ```bash
-npx skills add https://mintlify.com/docs
+npm i -g mint   # 已全局安装可跳过
+mint dev        # http://localhost:3000
 ```
 
-This command installs Mintlify's documentation skill for your configured AI tools like Claude Code, Cursor, Windsurf, and others. The skill includes component reference, writing standards, and workflow guidance.
+## 校验
 
-See the guides for [Claude Code](https://www.mintlify.com/docs/guides/claude-code), [Codex](https://www.mintlify.com/docs/guides/codex), [Cursor](https://www.mintlify.com/docs/guides/cursor), and [Devin Desktop](https://www.mintlify.com/docs/guides/devin-desktop) for tool-specific setup.
-
-## Development
-
-Install the [Mintlify CLI](https://www.npmjs.com/package/mint) to preview your documentation changes locally. To install, use the following command:
-
-```
-npm i -g mint
+```bash
+mint validate
+mint broken-links
 ```
 
-Run the following command at the root of your documentation, where your `docs.json` is located:
+## 修改内容
 
-```
-mint dev
-```
-
-View your local preview at `http://localhost:3000`.
-
-## Publishing changes
-
-Install our GitHub app from your [dashboard](https://dashboard.mintlify.com/settings/organization/github-app) to propagate changes from your repo to your deployment. Changes are deployed to production automatically after pushing to the default branch.
-
-## Need help?
-
-### Troubleshooting
-
-- If your dev environment isn't running: Run `mint update` to ensure you have the most recent version of the CLI.
-- If a page loads as a 404: Make sure you are running in a folder with a valid `docs.json`.
-
-### Resources
-- [Mintlify documentation](https://mintlify.com/docs)
+- **增删链接 / 改分类**：编辑 `snippets/webnav.jsx` 里的 HTML（每张卡片是一个 `li.link-card`，图标用 Font Awesome 类名）。
+- **调整配色 / 尺寸**：编辑 `style.css` 顶部的自定义属性（`--wn-primary`、`--wn-bg`、`--wn-card-bg`、`--wn-text`）。
+- 其余 Mintlify 文档外壳（顶栏、侧边栏、页脚等）已在 `style.css` 的 “Mintlify integration” 段落中隐藏。
