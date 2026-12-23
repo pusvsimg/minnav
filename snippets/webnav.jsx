@@ -896,7 +896,7 @@ const webnavHtml = `
   <dialog id="contact-dialog" class="info-dialog" closedby="any" aria-labelledby="contact-dialog-title">
     <form method="dialog">
       <h2 id="contact-dialog-title">联系我们</h2>
-      <p>如需提交新站点、反馈失效链接或改进建议，请访问项目仓库：<a href="https://github.com/bbylw/p" target="_blank" rel="noopener noreferrer">GitHub (bbylw/p)</a>。</p>
+      <p>如需提交新站点、反馈失效链接或改进建议，请访问项目仓库：<a href="https://github.com/pusvsimg/minnav" target="_blank" rel="noopener noreferrer">GitHub (pusvsimg/minnav)</a>。</p>
       <div class="dialog-actions">
         <button type="submit">关闭</button>
       </div>
